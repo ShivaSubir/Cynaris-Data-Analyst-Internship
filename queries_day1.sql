@@ -1,3 +1,4 @@
+-- Week 1 Day 1 SQL Fundamentals
 CREATE TABLE sales (
     order_id INT PRIMARY KEY,
     customer_name VARCHAR(50),
