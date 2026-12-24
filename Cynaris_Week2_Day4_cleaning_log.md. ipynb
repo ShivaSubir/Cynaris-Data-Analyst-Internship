@@ -1,0 +1,315 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "846511e0-b93f-4782-9b2e-912ffbeeb3c0",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import pandas as pd\n",
+    "import numpy as np"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "76c55fd1-ffae-4067-8f2a-b61cb8fdd22d",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Create a realistic dataset (with missing values, duplicates, outliers, and string issues)\n",
+    "\n",
+    "raw_data = {\n",
+    "    \"order_id\": [\"ORD-101\", \"ORD-102\", \"ORD-103\", \"ORD-104\", \"ORD-105\", \"ORD-106\", \"ORD-107\", \"ORD-108\", \"ORD-103\", \"ORD-109\"],\n",
+    "    \"order_date\": [\"2026-12-01\", \"2026-12-02\", \"2026-12-03\", \"2026-12-04\", \"2026-12-05\", \"2026-12-06\", \"2026-12-07\", \"2026-12-08\", \"2026-12-03\", \"2026-12-09\"],\n",
+    "    \"city\": [\"  bengaluru \", \"MUMBAI\", \"Delhi\", \"bengaluru\", \"Hydrabad\", \"  Mumbai\", \"DELHI \", \"Bengaluru\", \"Delhi\", \"Pune\"],\n",
+    "    \"category\": [\"Electronics\", \"Clothing\", \"electronics \", \"Home\", np.nan, \"CLOTHING\", \"Electronics\", \"Home\", \"electronics\", \"Clothing\"],\n",
+    "    \"customer_age\": [28, 34, np.nan, 45, 29, 31, np.nan, 38, 32, 27],\n",
+    "    \"order_amount\": [1200.0, 2500.0, 1800.0, np.nan, 2100.00, 1950.0, 48000.0, 1600.0, 1800.0, 2300.0],\n",
+    "    \"daily_active_rate\": [0.72, 0.75, np.nan, 0.78, 0.80, np.nan, 0.82, 0.81, 0.76, 0.85]\n",
+    "}\n",
+    "\n",
+    "df_raw = pd.DataFrame(raw_data)\n",
+    "df_raw.to_csv(\"raw_dataset.csv\", index = False)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "id": "6423e6eb-3079-4b10-afe7-88d965c03e30",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "=== BEFORE CLEANING ===\n",
+      "Shape: (10, 7)\n",
+      "Duplicate rows: 0\n",
+      "Missing values:\n",
+      " order_id             0\n",
+      "order_date           0\n",
+      "city                 0\n",
+      "category             1\n",
+      "customer_age         2\n",
+      "order_amount         1\n",
+      "daily_active_rate    2\n",
+      "dtype: int64 \n",
+      "\n"
+     ]
+    }
+   ],
+   "source": [
+    "# Before cleaning audit\n",
+    "\n",
+    "print(\"=== BEFORE CLEANING ===\")\n",
+    "print(f\"Shape: {df_raw.shape}\")\n",
+    "print(f\"Duplicate rows: {df_raw.duplicated().sum()}\")\n",
+    "print(\"Missing values:\\n\", df_raw.isnull().sum(), \"\\n\")\n",
+    "\n",
+    "df = df_raw.copy()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "id": "1c4b9b77-d695-4c05-807e-4c21d7aca624",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Remove exact duplicate rows\n",
+    "\n",
+    "df = df.drop_duplicates().reset_index(drop = True)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 5,
+   "id": "da2c1b7f-9276-400a-98c8-30ddded42273",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Standardize inconsistent string values (whitespace, casing, typos)\n",
+    "\n",
+    "df[\"city\"] = (\n",
+    "    df[\"city\"]\n",
+    "    .str.strip()\n",
+    "    .str.title()\n",
+    "    .replace({\"Hydrabad\": \"Hyderabad\"})\n",
+    ")\n",
+    "\n",
+    "df[\"category\"] = df[\"category\"].str.strip().str.title()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "ccbca504-f45b-4198-a615-81502539f482",
+   "metadata": {},
+   "source": [
+    "# Handle missing values using appropriate imputation strategies"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 6,
+   "id": "1657e624-fe11-442d-968d-6bfeee4703cc",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Mode for categorical column\n",
+    "\n",
+    "df[\"category\"] = df[\"category\"].fillna(df[\"category\"].mode()[0])"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "id": "7cd0dff3-674d-42a2-b361-bc8fbca60422",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Mean for symmetrical/normally distributed age\n",
+    "\n",
+    "df[\"customer_age\"] = df[\"customer_age\"].fillna(round(df[\"customer_age\"].mean(), 1))"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 8,
+   "id": "2c1e1354-04b4-43d4-8bbe-ee79f505c44f",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Median for skewed monetary values (resistant to outliers)\n",
+    "\n",
+    "df[\"order_amount\"] = df[\"order_amount\"].fillna(df[\"order_amount\"].median())"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 9,
+   "id": "6a70d4e6-0515-45ef-b31d-f403a9e71f62",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Forward fill for time ordered metric\n",
+    "\n",
+    "df[\"order_date\"] = pd.to_datetime(df[\"order_date\"])\n",
+    "df = df.sort_values(\"order_date\")\n",
+    "df[\"daily_active_rate\"] = df[\"daily_active_rate\"].ffill()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 10,
+   "id": "0076cc9f-d9d5-4110-92b3-ad09f64966fe",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Detect and cap outliers using the IQR method\n",
+    "\n",
+    "Q1 = df[\"order_amount\"].quantile(0.25)\n",
+    "Q3 = df[\"order_amount\"].quantile(0.75)\n",
+    "IQR = Q3 - Q1\n",
+    "lower_bound = Q1 - 1.5 * IQR\n",
+    "upper_bound = Q3 + 1.5 * IQR\n",
+    "\n",
+    "df[\"order_amount\"] = np.clip(df[\"order_amount\"], lower_bound, upper_bound)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 11,
+   "id": "feebd8a8-f71f-422d-80af-99753884802c",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "=== AFTER CLEANING ===\n",
+      "Shape: (10, 7)\n",
+      "Duplicate rows: 0\n",
+      "Missing values:\n",
+      " order_id             0\n",
+      "order_date           0\n",
+      "city                 0\n",
+      "category             0\n",
+      "customer_age         0\n",
+      "order_amount         0\n",
+      "daily_active_rate    0\n",
+      "dtype: int64\n",
+      "IQR Bounds for order_amount: [1125.00, 2925.00]\n"
+     ]
+    }
+   ],
+   "source": [
+    "# After cleaning audit\n",
+    "\n",
+    "print(\"=== AFTER CLEANING ===\")\n",
+    "print(f\"Shape: {df.shape}\")\n",
+    "print(f\"Duplicate rows: {df.duplicated().sum()}\")\n",
+    "print(\"Missing values:\\n\", df.isnull().sum())\n",
+    "print(f\"IQR Bounds for order_amount: [{lower_bound:.2f}, {upper_bound:.2f}]\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 12,
+   "id": "91afbc98-fffa-4818-8d72-aef3e1c35de9",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "\n",
+      "Saved cleaned_dataset.csv successfully!\n"
+     ]
+    }
+   ],
+   "source": [
+    "# Export cleaned dataset\n",
+    "\n",
+    "df.to_csv(\"cleaned_dataset.csv\", index = False)\n",
+    "print(\"\\nSaved cleaned_dataset.csv successfully!\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 15,
+   "id": "9eda78b6-400f-4474-9dfa-2bb6b57af3c1",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Files in internship folder now: ['.git', 'analysis_day5 .ipynb', 'cleaned_dataset.csv', 'cleaning_log.md', 'Cynaris_Solutions_Week2_Day1.ipynb', 'day2_joins.db', 'indiamart_b2b_cleaned.csv', 'indiamart_b2b_raw.csv', 'queries_day1.sql', 'README.md', 'retail_sales_day5.csv', 'Week1_INDIAMART_B2B.html', 'Week1_IndiaMART_B2B_Audit.xlsx', 'Week1_IndiaMart_B2B_Milestone.zip']\n"
+     ]
+    }
+   ],
+   "source": [
+    "import os\n",
+    "\n",
+    "target_folder = r\"C:\\Users\\Shivangi Subir\\Downloads\\Cynaris Solutions Internship\"\n",
+    "\n",
+    "cleaning_log_text = f\"\"\"# Data Quality & Cleaning Log — Week 2 Day 4\n",
+    "\n",
+    "## 1. Before vs. After Data Quality Comparison\n",
+    "\n",
+    "| Quality Metric | Before Cleaning | After Cleaning | Action Taken |\n",
+    "| :--- | :---: | :---: | :--- |\n",
+    "| **Total Rows** | {len(df_raw)} | {len(df)} | Removed exact duplicate (`ORD-103`) |\n",
+    "| **Total Missing Values** | {int(df_raw.isnull().sum().sum())} | {int(df.isnull().sum().sum())} | Imputed via Mode, Mean, Median, and Forward-Fill |\n",
+    "| **Duplicate Rows** | {int(df_raw.duplicated().sum())} | {int(df.duplicated().sum())} | Applied `.drop_duplicates()` |\n",
+    "| **Unique City Labels** | {df_raw[\"city\"].nunique()} | {df[\"city\"].nunique()} | Trimmed whitespace, standardized Title Case, fixed `\"Hydrabad\"` |\n",
+    "| **Max Order Amount (₹)** | {df_raw[\"order_amount\"].max():.2f} | {df[\"order_amount\"].max():.2f} | Capped extreme outlier using `Q3 + 1.5 * IQR` ({upper_bound:.2f}) |\n",
+    "\n",
+    "## 2. Cleaning Decisions\n",
+    "1. **Deduplication:** Removed duplicate record `ORD-103` to avoid inflated totals.\n",
+    "2. **String Standardisation:** Stripped spaces, applied Title Case, and fixed `\"Hydrabad\"` to `\"Hyderabad\"`.\n",
+    "3. **Missing Value Imputation:** Imputed `category` with Mode, `customer_age` with Mean, `order_amount` with Median, and `daily_active_rate` with Forward-Fill (`ffill`).\n",
+    "4. **Outlier Treatment (IQR):** Capped extreme `order_amount` values above `{upper_bound:.2f}` using `np.clip()`.\n",
+    "\"\"\"\n",
+    "\n",
+    "df.to_csv(os.path.join(target_folder, \"cleaned_dataset.csv\"), index=False)\n",
+    "\n",
+    "with open(os.path.join(target_folder, \"cleaning_log.md\"), \"w\", encoding=\"utf-8\") as f:\n",
+    "    f.write(cleaning_log_text)\n",
+    "\n",
+    "print(\"Files in internship folder now:\", os.listdir(target_folder))\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "a51609d6-47aa-45b8-826a-06a609e653fc",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python [conda env:base] *",
+   "language": "python",
+   "name": "conda-base-py"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.13.9"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}

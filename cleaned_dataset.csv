@@ -1,0 +1,11 @@
+order_id,order_date,city,category,customer_age,order_amount,daily_active_rate
+ORD-101,2026-12-01,Bengaluru,Electronics,28.0,1200.0,0.72
+ORD-102,2026-12-02,Mumbai,Clothing,34.0,2500.0,0.75
+ORD-103,2026-12-03,Delhi,Electronics,33.0,1800.0,0.75
+ORD-103,2026-12-03,Delhi,Electronics,32.0,1800.0,0.76
+ORD-104,2026-12-04,Bengaluru,Home,45.0,1950.0,0.78
+ORD-105,2026-12-05,Hyderabad,Electronics,29.0,2100.0,0.8
+ORD-106,2026-12-06,Mumbai,Clothing,31.0,1950.0,0.8
+ORD-107,2026-12-07,Delhi,Electronics,33.0,2925.0,0.82
+ORD-108,2026-12-08,Bengaluru,Home,38.0,1600.0,0.81
+ORD-109,2026-12-09,Pune,Clothing,27.0,2300.0,0.85
