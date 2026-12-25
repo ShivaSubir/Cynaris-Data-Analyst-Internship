@@ -1,1 +1,1 @@
-# IndiaMART B2B Marketplace - Lead Quality Scoring Model
+# Cynaris-Data-Analyst-Internship
