@@ -1,0 +1,85 @@
+dataContractSpecification: 0.9.3
+id: indiamart-b2b-scored-leads-v1
+info:
+  title: IndiaMART B2B Lead Scoring Output Contract
+  version: 1.0.0
+  description: >
+    Formal producer-consumer agreement for scored B2B marketplace leads
+    routed to the Noida Inside-Sales CRM and BI Lead Prioritization Dashboard.
+  owner: Shivangi Subir (Data Analytics Producer - Cynaris Solutions)
+  consumer: IndiaMART Noida Inside-Sales CRM & BI Dashboard Team
+  sla:
+    freshness: "99.5% batch delivery within 2 hours of daily CRM lead ingestion"
+    availability: "99.9% uptime during business hours (09:00 - 20:00 IST)"
+    qualityThreshold: "100% pass rate on Great Expectations suite (8/8 checks)"
+
+models:
+  indiamart_scored_leads:
+    description: Scored incoming B2B marketplace leads with 0-100 conversion propensity and routing tiers.
+    fields:
+      lead_id:
+        type: string
+        required: true
+        unique: true
+        pattern: "^NL\\d{4,5}$"
+        pii: true
+        classification: internal_pseudonymous_id
+      industry:
+        type: string
+        required: true
+        enum: ["Manufacturing", "Construction", "Retail", "Agriculture", "Healthcare"]
+        pii: false
+        classification: public
+      company_size:
+        type: string
+        required: true
+        enum: ["Micro", "Small", "Medium"]
+        pii: false
+        classification: public
+      enquiry_type:
+        type: string
+        required: true
+        enum: ["Bulk quote", "Product info", "Sample request", "Partnership"]
+        pii: false
+        classification: public
+        response_time_hours:
+        type: number
+        required: true
+        minimum: 0.2
+        maximum: 72.0
+        pii: false
+        classification: internal
+      rfq_count:
+        type: integer
+        required: true
+        minimum: 0
+        maximum: 50
+        pii: false
+        classification: internal
+      website_visits:
+        type: integer
+        required: true
+        minimum: 0
+        maximum: 500
+        pii: false
+        classification: internal
+      conversion_probability:
+        type: number
+        required: true
+        minimum: 0.0
+        maximum: 1.0
+        pii: false
+        classification: confidential_model_output
+        lead_score:
+        type: number
+        required: true
+        minimum: 0.0
+        maximum: 100.0
+        pii: false
+        classification: confidential_model_output
+      priority_tier:
+        type: string
+        required: true
+        enum: ["Hot (75-100)", "Warm (60-74.9)", "Nurture (<60)"]
+        pii: false
+        classification: internal

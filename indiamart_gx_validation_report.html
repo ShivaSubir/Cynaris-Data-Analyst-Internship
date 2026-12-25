@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Great Expectations Validation Report — IndiaMART B2B Leads</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 32px; color: #1f2937; }
+  h1 { color: #0f294a; border-bottom: 2px solid #1d4ed8; padding-bottom: 8px; }
+  h2 { color: #1e3a8a; margin-top: 28px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 12px; font-size: 14px; }
+  th, td { border: 1px solid #d1d5db; padding: 10px; text-align: left; }
+  th { background-color: #0f294a; color: white; }
+</style>
+</head>
+<body>
+  <h1>Great Expectations Data Quality Validation Report</h1>
+  <p><strong>Dataset:</strong> IndiaMART B2B Historical Leads (<code>p207_leads.csv</code>, 12,000 rows) | <strong>Suite:</strong> 8 Core Expectations</p>
+  <h2>1. Baseline Clean Dataset Validation (8/8 Passed)</h2>
+  <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Expectation</th>
+      <th>Column</th>
+      <th>Status</th>
+      <th>Unexpected_Count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ExpectColumnValuesToNotBeNull</td>
+      <td>lead_id</td>
+      <td>PASS</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>ExpectColumnValuesToBeUnique</td>
+      <td>lead_id</td>
+      <td>PASS</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>ExpectColumnValuesToMatchRegex</td>
+      <td>lead_id</td>
+      <td>PASS</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>ExpectColumnValuesToBeInSet</td>
+      <td>industry</td>
+      <td>PASS</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>ExpectColumnValuesToBeInSet</td>
+      <td>company_size</td>
+      <td>PASS</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>ExpectColumnValuesToBeBetween</td>
+      <td>response_time_hours</td>
+      <td>PASS</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>ExpectColumnValuesToBeBetween</td>
+      <td>rfq_count</td>
+      <td>PASS</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>ExpectColumnValuesToBeInSet</td>
+      <td>converted</td>
+      <td>PASS</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+  <h2>2. Regression Test: 3 Injected Data Quality Errors (All 3 Caught)</h2>
+  <p>Injected Errors: (1) <code>lead_id = NULL</code> at row 0, (2) <code>response_time_hours = -5.0</code> at row 1, (3) <code>industry = 'Aerospace'</code> at row 2.</p>
+  <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Expectation</th>
+      <th>Column</th>
+      <th>Status</th>
+      <th>Unexpected_Count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ExpectColumnValuesToNotBeNull</td>
+      <td>lead_id</td>
+      <td>FAIL</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>ExpectColumnValuesToBeUnique</td>
+      <td>lead_id</td>
+      <td>PASS</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>ExpectColumnValuesToMatchRegex</td>
+      <td>lead_id</td>
+      <td>PASS</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>ExpectColumnValuesToBeInSet</td>
+      <td>industry</td>
+      <td>FAIL</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>ExpectColumnValuesToBeInSet</td>
+      <td>company_size</td>
+      <td>PASS</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>ExpectColumnValuesToBeBetween</td>
+      <td>response_time_hours</td>
+      <td>FAIL</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>ExpectColumnValuesToBeBetween</td>
+      <td>rfq_count</td>
+      <td>PASS</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>ExpectColumnValuesToBeInSet</td>
+      <td>converted</td>
+      <td>PASS</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+</body>
+</html>
