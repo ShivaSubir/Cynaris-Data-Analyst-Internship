@@ -1,0 +1,121 @@
+order_id,order_date,region,product,category,units_sold,unit_price,unit_cost,revenue,profit
+ORD-00004,2023-01-15,West,Printer Paper A4,Office Supplies,100,12.0,8.5,1200.0,350.0
+ORD-00008,2023-02-05,West,Ergonomic Chair,Furniture,10,325.0,200.0,3250.0,1250.0
+ORD-00012,2023-02-25,West,Wireless Mouse,Electronics,50,26.0,19.0,1300.0,350.0
+ORD-00016,2023-03-15,West,Laptop Pro 15,Electronics,9,1225.0,825.0,11025.0,3600.0
+ORD-00020,2023-04-05,West,Standing Desk,Furniture,6,825.0,525.0,4950.0,1800.0
+ORD-00024,2023-04-25,West,Printer Paper A4,Office Supplies,90,12.25,8.25,1102.5,360.0
+ORD-00029,2023-05-05,West,Printer Paper A4,Office Supplies,100,12.5,8.0,1250.0,450.0
+ORD-00033,2023-09-03,West,Ergonomic Chair,Furniture,4,475.0,300.0,1900.0,700.0
+ORD-00037,2024-01-19,West,Wireless Mouse,Electronics,30,48.0,24.0,1440.0,720.0
+ORD-00041,2024-05-23,West,Laptop Pro 15,Electronics,4,1290.0,890.0,5160.0,1600.0
+ORD-00045,2024-09-30,West,Standing Desk,Furniture,1,980.0,620.0,980.0,360.0
+ORD-00049,2024-12-15,West,Printer Paper A4,Office Supplies,70,13.5,8.75,945.0,332.5
+ORD-00054,2023-04-21,West,Printer Paper A4,Office Supplies,120,12.5,8.0,1500.0,540.0
+ORD-00058,2023-05-05,West,Ergonomic Chair,Furniture,12,450.0,280.0,5400.0,2040.0
+ORD-00062,2023-05-17,West,Wireless Mouse,Electronics,85,25.0,12.5,2125.0,1062.5
+ORD-00066,2023-05-29,West,Laptop Pro 15,Electronics,10,1250.0,950.0,12500.0,3000.0
+ORD-00070,2023-06-10,West,Standing Desk,Furniture,7,850.0,520.0,5950.0,2310.0
+ORD-00074,2023-06-22,West,Printer Paper A4,Office Supplies,210,12.5,8.0,2625.0,945.0
+ORD-00079,2023-08-05,West,Printer Paper A4,Office Supplies,100,18.5,10.25,1850.0,825.0
+ORD-00083,2023-12-25,West,Ergonomic Chair,Furniture,15,375.0,225.0,5625.0,2250.0
+ORD-00087,2024-04-05,West,Wireless Mouse,Electronics,50,26.0,13.5,1300.0,625.0
+ORD-00091,2024-08-12,West,Laptop Pro 15,Electronics,6,1320.0,890.0,7920.0,2580.0
+ORD-00095,2024-12-15,West,Standing Desk,Furniture,5,975.0,620.0,4875.0,1775.0
+ORD-00099,2023-05-30,West,Printer Paper A4,Office Supplies,85,19.25,10.75,1636.25,715.0
+ORD-00104,2023-06-05,West,Printer Paper A4,Office Supplies,50,12.5,8.0,625.0,225.0
+ORD-00108,2023-10-20,West,Ergonomic Chair,Furniture,6,450.0,300.0,2700.0,900.0
+ORD-00112,2024-02-28,West,Wireless Mouse,Electronics,25,45.0,25.0,1125.0,500.0
+ORD-00116,2024-06-10,West,Laptop Pro 15,Electronics,3,1250.0,950.0,3750.0,900.0
+ORD-00120,2024-10-08,West,Standing Desk,Furniture,2,850.0,600.0,1700.0,500.0
+ORD-00124,2024-02-14,West,Printer Paper A4,Office Supplies,35,12.5,8.0,437.5,157.5
+ORD-00129,2023-11-05,West,Printer Paper A4,Office Supplies,100,12.5,8.5,1250.0,400.0
+ORD-00133,2023-04-08,West,Ergonomic Chair,Furniture,15,425.0,300.0,6375.0,3750.0
+ORD-00137,2023-07-19,West,Wireless Mouse,Electronics,35,28.0,20.0,980.0,280.0
+ORD-00141,2023-02-14,West,Laptop Pro 15,Electronics,7,1220.0,920.0,8540.0,2100.0
+ORD-00145,2023-05-30,West,Standing Desk,Furniture,5,820.0,580.0,4100.0,1200.0
+ORD-00149,2023-12-07,West,Printer Paper A4,Office Supplies,95,12.0,8.2,1140.0,361.0
+ORD-00154,2023-04-15,West,Printer Paper A4,Office Supplies,50,12.5,8.0,625.0,225.0
+ORD-00158,2023-04-19,West,Ergonomic Chair,Furniture,6,350.0,180.0,2100.0,1020.0
+ORD-00162,2023-04-23,West,Wireless Mouse,Electronics,15,45.0,25.0,675.0,300.0
+ORD-00166,2023-04-27,West,Laptop Pro 15,Electronics,2,1250.0,800.0,2500.0,900.0
+ORD-00170,2023-05-01,West,Standing Desk,Furniture,2,850.0,450.0,1700.0,800.0
+ORD-00174,2023-05-05,West,Printer Paper A4,Office Supplies,35,12.5,8.0,437.5,157.5
+ORD-00179,2023-05-05,West,Printer Paper A4,Office Supplies,200,12.99,8.5,2598.0,898.0
+ORD-00183,2023-09-02,West,Ergonomic Chair,Furniture,10,350.0,200.0,3500.0,1500.0
+ORD-00187,2024-01-15,West,Wireless Mouse,Electronics,80,48.0,29.0,3840.0,1520.0
+ORD-00191,2024-05-22,West,Laptop Pro 15,Electronics,2,2100.0,1400.0,4200.0,1400.0
+ORD-00195,2024-09-25,West,Standing Desk,Furniture,3,1350.0,880.0,4050.0,1410.0
+ORD-00199,2024-12-15,West,Printer Paper A4,Office Supplies,190,12.0,8.0,2280.0,760.0
+ORD-00204,2023-02-18,West,Printer Paper A4,Office Supplies,200,8.99,6.5,1798.0,498.0
+ORD-00208,2023-02-22,West,Ergonomic Chair,Furniture,10,349.99,280.0,3499.9,699.9
+ORD-00212,2023-02-26,West,Wireless Mouse,Electronics,80,24.99,18.5,1999.2,519.2
+ORD-00216,2023-03-02,West,Laptop Pro 15,Electronics,9,1299.99,950.0,11699.91,3149.91
+ORD-00220,2023-03-06,West,Standing Desk,Furniture,6,599.99,450.0,3599.94,899.94
+ORD-00224,2023-03-10,West,Printer Paper A4,Office Supplies,180,8.99,6.5,1618.2,448.2
+ORD-00229,2023-06-05,West,Printer Paper A4,Office Supplies,200,12.5,8.0,2500.0,900.0
+ORD-00233,2023-10-25,West,Ergonomic Chair,Furniture,10,380.0,240.0,3800.0,1400.0
+ORD-00237,2024-02-03,West,Wireless Mouse,Electronics,55,26.5,16.5,1457.5,550.0
+ORD-00241,2024-06-11,West,Laptop Pro 15,Electronics,2,1350.0,950.0,2700.0,800.0
+ORD-00245,2024-10-18,West,Standing Desk,Furniture,6,900.0,590.0,5400.0,1860.0
+ORD-00249,2023-01-15,West,Printer Paper A4,Office Supplies,190,13.5,9.0,2565.0,855.0
+ORD-00254,2023-11-05,West,Printer Paper A4,Office Supplies,100,12.0,8.5,1200.0,350.0
+ORD-00258,2023-05-30,West,Ergonomic Chair,Furniture,15,310.0,230.0,4650.0,1200.0
+ORD-00262,2023-03-14,West,Wireless Mouse,Electronics,50,26.0,19.0,1300.0,350.0
+ORD-00266,2023-06-11,West,Laptop Pro 15,Electronics,9,1420.0,1080.0,12780.0,3060.0
+ORD-00270,2023-04-26,West,Standing Desk,Furniture,6,870.0,610.0,5220.0,1560.0
+ORD-00274,2023-01-15,West,Printer Paper A4,Office Supplies,95,12.25,8.75,1163.75,332.5
+ORD-00279,2023-09-05,West,Printer Paper A4,Office Supplies,200,24.5,18.0,4900.0,1300.0
+ORD-00283,2023-11-30,West,Ergonomic Chair,Furniture,15,575.0,340.0,8625.0,3525.0
+ORD-00287,2023-08-03,West,Wireless Mouse,Electronics,60,48.0,24.5,2880.0,1410.0
+ORD-00291,2023-04-19,West,Laptop Pro 15,Electronics,9,1320.0,870.0,11880.0,4050.0
+ORD-00295,2023-07-08,West,Standing Desk,Furniture,4,905.0,590.0,3620.0,1260.0
+ORD-00299,2023-11-05,West,Printer Paper A4,Office Supplies,190,24.0,17.75,4560.0,1187.5
+ORD-00304,2023-06-18,West,Printer Paper A4,Office Supplies,100,12.0,8.5,1200.0,350.0
+ORD-00308,2023-10-08,West,Ergonomic Chair,Furniture,1,450.0,320.0,450.0,130.0
+ORD-00312,2024-02-28,West,Wireless Mouse,Electronics,30,45.5,28.0,1365.0,525.0
+ORD-00316,2024-06-15,West,Laptop Pro 15,Electronics,7,1250.0,850.0,8750.0,2800.0
+ORD-00320,2024-10-05,West,Standing Desk,Furniture,2,899.99,650.0,1799.98,499.98
+ORD-00324,2024-12-20,West,Printer Paper A4,Office Supplies,95,12.0,8.5,1140.0,332.5
+ORD-00329,2023-08-05,West,Printer Paper A4,Office Supplies,120,12.5,9.0,1500.0,420.0
+ORD-00333,2023-12-20,West,Ergonomic Chair,Furniture,5,450.0,320.0,2250.0,650.0
+ORD-00337,2024-04-10,West,Wireless Mouse,Electronics,30,25.5,18.0,765.0,225.0
+ORD-00341,2024-08-12,West,Laptop Pro 15,Electronics,9,1250.0,850.0,11250.0,3600.0
+ORD-00345,2024-12-01,West,Standing Desk,Furniture,5,899.99,650.0,4499.95,1249.95
+ORD-00349,2023-01-30,West,Printer Paper A4,Office Supplies,250,12.5,9.0,3125.0,875.0
+ORD-00354,2023-05-05,West,Printer Paper A4,Office Supplies,50,22.0,18.5,1100.0,175.0
+ORD-00358,2023-09-03,West,Ergonomic Chair,Furniture,1,450.0,310.0,450.0,140.0
+ORD-00362,2024-01-25,West,Wireless Mouse,Electronics,25,45.5,32.0,1137.5,325.0
+ORD-00366,2024-05-20,West,Laptop Pro 15,Electronics,3,1250.0,850.0,3750.0,1200.0
+ORD-00370,2024-09-11,West,Standing Desk,Furniture,2,890.0,600.0,1780.0,580.0
+ORD-00374,2024-01-15,West,Printer Paper A4,Office Supplies,80,22.0,18.5,1760.0,280.0
+ORD-00379,2023-04-05,West,Printer Paper A4,Office Supplies,100,12.99,8.5,1299.0,449.0
+ORD-00383,2023-08-30,West,Ergonomic Chair,Furniture,15,375.0,240.0,5625.0,2025.0
+ORD-00387,2023-12-12,West,Wireless Mouse,Electronics,55,24.0,17.5,1320.0,357.5
+ORD-00391,2024-04-16,West,Laptop Pro 15,Electronics,7,1280.0,970.0,8960.0,2170.0
+ORD-00395,2024-08-18,West,Standing Desk,Furniture,6,825.0,580.0,4950.0,1470.0
+ORD-00399,2024-12-08,West,Printer Paper A4,Office Supplies,85,11.75,7.5,998.75,362.5
+ORD-00404,2023-01-11,West,Printer Paper A4,Office Supplies,120,8.99,6.5,1078.8,298.8
+ORD-00408,2023-01-23,West,Ergonomic Chair,Furniture,10,475.0,340.0,4750.0,1350.0
+ORD-00412,2023-02-04,West,Wireless Mouse,Electronics,60,28.0,20.0,1680.0,480.0
+ORD-00416,2023-02-16,West,Laptop Pro 15,Electronics,9,1900.0,1500.0,17100.0,3600.0
+ORD-00420,2023-02-28,West,Standing Desk,Furniture,5,1020.0,780.0,5100.0,1200.0
+ORD-00424,2023-03-12,West,Printer Paper A4,Office Supplies,160,8.75,6.1,1400.0,424.0
+ORD-00429,2023-06-18,West,Printer Paper A4,Office Supplies,50,12.99,8.5,649.5,224.5
+ORD-00433,2023-10-20,West,Ergonomic Chair,Furniture,1,350.0,200.0,350.0,150.0
+ORD-00437,2024-02-28,West,Wireless Mouse,Electronics,15,45.5,25.0,682.5,307.5
+ORD-00441,2024-06-14,West,Laptop Pro 15,Electronics,2,1250.0,850.0,2500.0,800.0
+ORD-00445,2024-10-11,West,Standing Desk,Furniture,2,850.0,600.0,1700.0,500.0
+ORD-00449,2023-01-20,West,Printer Paper A4,Office Supplies,40,12.99,8.5,519.6,179.6
+ORD-00454,2023-08-05,West,Printer Paper A4,Office Supplies,50,24.99,18.5,1249.5,324.5
+ORD-00458,2023-12-02,West,Ergonomic Chair,Furniture,6,350.0,220.0,2100.0,780.0
+ORD-00462,2024-04-22,West,Wireless Mouse,Electronics,18,45.5,32.0,819.0,243.0
+ORD-00466,2024-08-06,West,Laptop Pro 15,Electronics,2,1250.0,950.0,2500.0,600.0
+ORD-00470,2024-12-20,West,Standing Desk,Furniture,2,899.0,650.0,1798.0,498.0
+ORD-00474,2023-06-10,West,Printer Paper A4,Office Supplies,35,24.99,18.5,874.65,227.15
+ORD-00479,2023-05-18,West,Printer Paper A4,Office Supplies,200,12.5,8.0,2500.0,900.0
+ORD-00483,2023-12-20,West,Ergonomic Chair,Furniture,10,315.0,175.0,3150.0,1400.0
+ORD-00487,2023-03-25,West,Wireless Mouse,Electronics,80,48.0,30.0,3840.0,1440.0
+ORD-00491,2023-06-16,West,Laptop Pro 15,Electronics,2,1920.0,1280.0,3840.0,1280.0
+ORD-00495,2023-04-22,West,Standing Desk,Furniture,6,845.0,495.0,5070.0,2100.0
+ORD-00499,2023-01-09,West,Printer Paper A4,Office Supplies,220,11.5,7.6,2530.0,858.0
